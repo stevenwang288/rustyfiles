@@ -7523,8 +7523,6 @@ impl Workspace {
         let moved_right: Vec<AnyElement> = crate::toolbar_layout::tidy(slots_right).into_iter().map(|el| el.unwrap_or_else(|| sep().into_any_element())).collect();
         let menu_name = crate::i18n::tx("Özel komutlar", "Custom commands");
         let bar_border = self.bar_border(p, windows_theme);
-        // under the bookmarks bar its line is the bar's top edge (two lines made the top a pixel thicker)
-        let bookmarks_above = self.picker.is_none() && cx.global::<crate::settings::Settings>().bookmarks_bar;
 
         let accent_bar = cx.global::<crate::settings::Settings>().accent_commandbar;
         h_flex()
@@ -7536,7 +7534,7 @@ impl Workspace {
             .when(!windows_theme, |d| d.px_2())
             .gap_0p5()
             .items_center()
-            .when(windows_theme && !bookmarks_above, |d| d.border_t_1())
+            .when(windows_theme, |d| d.border_t_1())
             .border_b_1()
             .border_color(bar_border)
             // the left group, in the order the user put it (Settings > Appearance > Toolbar buttons; issues 373, 248), with their lines
@@ -7747,8 +7745,6 @@ impl Workspace {
             format!("{} / {} · {}", st.shown, crate::i18n::items(st.count), rf_core::format::size(st.total))
         };
         let bar_border = self.bar_border(p, windows_theme);
-        // under the bookmarks bar its line is the bar's top edge (two lines made the top a pixel thicker)
-        let bookmarks_above = self.picker.is_none() && cx.global::<crate::settings::Settings>().bookmarks_bar;
 
         let accent_bar = cx.global::<crate::settings::Settings>().accent_commandbar;
         h_flex()
@@ -7760,7 +7756,7 @@ impl Workspace {
             .when(!windows_theme, |d| d.px_2())
             .gap_0p5()
             .items_center()
-            .when(windows_theme && !bookmarks_above, |d| d.border_t_1())
+            .when(windows_theme, |d| d.border_t_1())
             .border_b_1()
             .border_color(bar_border)
             .child(
@@ -12192,8 +12188,9 @@ impl Render for Workspace {
                     .min_w_0()
                     .min_h_0()
                     .child(titlebar)
-                    .child(toolbar)
+                    // (the bookmarks bar sits right under the tabs, as a browser's, instead of under the address bar)
                     .children(bookmarks_bar)
+                    .child(toolbar)
                     .children(top_commandbar)
                     .child(content_area)
                     .when(!windows_theme && !compact, |d| d.child(div().h(px(8.))));

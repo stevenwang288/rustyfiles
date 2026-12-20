@@ -5370,6 +5370,11 @@ impl Workspace {
                     // while the tab moves (tabs open or close beside it, the window is resized) the scene paints the fill itself: the
                     // engine's lens would trail the tab (see glass::LensPhase)
                     .when(active && (tab_lens.is_none() || crate::glass::lens_phase(self.glass_hwnd, crate::glass::SLOT_TAB) != crate::glass::LensPhase::Rest), |d| d.bg(p.tab_active))
+                    // (an inactive tab gets a faint tile of its own, so the tabs do not run into each other)
+                    .when(!active, |d| {
+                        let (bg, border) = theme::inactive_tab_chip(&p);
+                        d.bg(bg).border_1().border_color(border)
+                    })
                     .when_some(tab_lens, |d, key| {
                         d.relative().child(crate::glass::lens_probe_shaped(
                             crate::glass::SLOT_TAB,
@@ -5972,7 +5977,10 @@ impl Workspace {
             .when(collapsed, |d| d.justify_center())
             .when(!collapsed, |d| d.px_2().gap_2())
             .when(active, |d| d.bg(p.tab_active))
-            .when(!active, |d| d.text_color(p.text_secondary).hover(|s| s.bg(p.hover)))
+            .when(!active, |d| {
+                let (bg, border) = theme::inactive_tab_chip(&p);
+                d.bg(bg).border_1().border_color(border).text_color(p.text_secondary).hover(|s| s.bg(p.hover))
+            })
             .child(match shell_tab_icon {
                 // an animated pack icon plays only with an element id (scoped to this tab's id)
                 Some(image) if image.frame_count() > 1 => img(image).size(px(14.)).flex_shrink_0().id("anim-icon").into_any_element(),

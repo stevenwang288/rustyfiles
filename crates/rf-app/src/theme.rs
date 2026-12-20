@@ -608,6 +608,17 @@ pub fn active_tab_fill(p: &Palette) -> Hsla {
     if p.dark { hex(0x1E5B4B) } else { hex(0x86CBB0) }
 }
 
+/// The faint tile an inactive tab sits in (fill, border): a step above the title bar so neighbouring tabs read apart, not one
+/// strip of the same colour.
+pub fn inactive_tab_chip(p: &Palette) -> (Hsla, Hsla) {
+    let wash = |a: f32| -> Hsla {
+        let mut c: Hsla = gpui_kit::rgb(if p.dark { 0xFFFFFF } else { 0x000000 }).into();
+        c.a = a;
+        c
+    };
+    if p.dark { (wash(0.06), wash(0.11)) } else { (wash(0.045), wash(0.10)) }
+}
+
 pub fn titlebar_h() -> Pixels {
     if crate::settings::compact_window() { px(32.) } else { TITLEBAR_H }
 }

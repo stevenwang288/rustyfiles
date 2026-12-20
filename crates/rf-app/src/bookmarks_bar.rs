@@ -109,7 +109,7 @@ impl Workspace {
             .h(m.bar)
             .flex_shrink_0()
             .px_2()
-            .gap_0p5()
+            .gap_1()
             .items_center()
             .overflow_hidden()
             .text_size(m.text)
@@ -406,6 +406,11 @@ impl Workspace {
                 .into_any_element(),
             _ => div().max_w(px(180.)).overflow_hidden().text_ellipsis().whitespace_nowrap().child(b.name().to_string()).into_any_element(),
         };
+        // the box each bookmark sits in: stronger than the theme's faintest surface so neighbours read apart on the dark bar
+        let (chip_bg, chip_hover, chip_border) = {
+            let wash = |a: f32| -> Hsla { let mut c: Hsla = gpui_kit::rgb(if p.dark { 0xFFFFFF } else { 0x000000 }).into(); c.a = a; c };
+            (wash(if p.dark { 0.07 } else { 0.045 }), wash(if p.dark { 0.13 } else { 0.08 }), wash(if p.dark { 0.12 } else { 0.10 }))
+        };
         let mut button = h_flex()
             .id(("bookmark", i))
             .h(m.button)
@@ -414,8 +419,12 @@ impl Workspace {
             .items_center()
             .flex_shrink_0()
             .rounded(theme::RADIUS_SM)
+            // (a faint box of its own: in the dark theme the bookmarks sit on one flat bar and ran into each other)
+            .bg(chip_bg)
+            .border_1()
+            .border_color(chip_border)
             .cursor_pointer()
-            .hover(|st| st.bg(p.hover))
+            .hover(|st| st.bg(chip_hover).border_color(p.selection_border))
             .active(|st| st.bg(p.pressed))
             .tooltip(move |w, cx| gpui_kit::component::tooltip::Tooltip::new(tip.clone()).build(w, cx))
             .child(icon)

@@ -179,6 +179,8 @@ pub const EN: &[(&str, &str)] = &[
     ("Dosya konumunu aç", "Open file location"),
     ("Masaüstünde kısayol oluştur", "Create desktop shortcut"),
     ("Yeni sekmede aç", "Open in new tab"),
+    ("Yer imleri yeni sekmede açılsın", "Open bookmarks in a new tab"),
+    ("Bir yer imine tıklamak klasörü geçerli sekmenin yerine yeni bir sekmede açar", "A click on a bookmark opens its folder in a new tab instead of the current one"),
     ("Yeni sekmede arka planda aç", "Open in new tab in background"),
     ("Kaydırma çubuğu hep görünsün", "Always show the scrollbar"),
     ("Kapalıyken yalnızca kaydırırken görünür (Windows'ta kaydırma çubuklarını her zaman göster açıksa yine hep görünür).", "When off, it shows only while scrolling (or always, when Windows is set to always show scrollbars)."),

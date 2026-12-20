@@ -3516,6 +3516,13 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
             Some(t!("Sürüklenen yer imi yeni yerini hemen alır, diğerleri kayar (tarayıcı sekmeleri gibi)")),
             sw("bookmarks-live", p, s.bookmarks_live_drag, |s, v| s.bookmarks_live_drag = v),
         )),
+        (ag(AppearanceGroup::Toolbar), card(
+            p,
+            L::Bookmark,
+            t!("Yer imleri yeni sekmede açılsın"),
+            Some(t!("Bir yer imine tıklamak klasörü geçerli sekmenin yerine yeni bir sekmede açar")),
+            sw("bookmarks-new-tab", p, s.bookmarks_open_in_new_tab, |s, v| s.bookmarks_open_in_new_tab = v),
+        )),
         (ag(AppearanceGroup::Tabs), card(
             p,
             L::SquareTerminal,

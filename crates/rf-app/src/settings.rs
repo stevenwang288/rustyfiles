@@ -1534,6 +1534,8 @@ pub struct Settings {
     pub bookmarks_live_drag: bool,
     /// The bookmarks bar as high as the tab row, its buttons as the tabs; off, as high as its text needs.
     pub bookmarks_bar_tab_height: bool,
+    /// A click on a bookmark opens its folder in a new tab instead of the current one, as 360's favorites do. Off by default.
+    pub bookmarks_open_in_new_tab: bool,
     /// The marks sync and version-control programs put on icons in Explorer (Google Drive, OneDrive, TortoiseGit, Dropbox), drawn
     /// over ours. A user on Discord, 2026-11-20.
     pub show_overlays: bool,
@@ -2429,6 +2431,7 @@ impl Default for Settings {
             bookmarks_bar: false,
             bookmarks_live_drag: true,
             bookmarks_bar_tab_height: false,
+            bookmarks_open_in_new_tab: false,
             show_overlays: true,
             show_checkboxes: false,
             state_api: false,

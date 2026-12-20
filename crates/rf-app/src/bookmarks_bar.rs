@@ -453,7 +453,7 @@ impl Workspace {
         };
         button
             .when(is_folder, |d| d.child(Icon::new(L::ChevronDown).size(px(12.)).text_color(p.text_secondary)))
-            // a click opens it here (Ctrl: in a new tab), a folder of bookmarks drops its menu
+            // a click opens it here (Ctrl, or the setting: in a new tab), a folder of bookmarks drops its menu
             .on_click(cx.listener(move |this, ev: &ClickEvent, window, cx| {
                 // (a click into its own name being edited is for the text field)
                 if this.bookmark_rename.as_ref().is_some_and(|(at, _, _)| *at == i) {
@@ -488,6 +488,8 @@ impl Workspace {
         match bookmarks::local_path(target) {
             Some(path) if !path.is_file() => {
                 let loc = Location::Path(path);
+                // (setting `bookmarks_open_in_new_tab`: a plain click opens the folder in a new tab, as 360's favorites do)
+                let new_tab = new_tab.or_else(|| cx.global::<crate::settings::Settings>().bookmarks_open_in_new_tab.then_some(false));
                 if let Some(shift) = new_tab {
                     self.open_tab_as_set(loc, shift, window, cx);
                 } else {

@@ -601,6 +601,13 @@ pub fn accent_wash_amount(p: &Palette) -> f32 {
     if p.dark { 0.12 } else { 0.08 }
 }
 
+/// The fill of the selected tab: a deep ink green, so it stands out from the other tabs in both themes (the theme's own
+/// `tab_active` was too close to the bar behind it). Dark themes get a dark green under white text, the light theme a softer
+/// green under dark text.
+pub fn active_tab_fill(p: &Palette) -> Hsla {
+    if p.dark { hex(0x1E5B4B) } else { hex(0x86CBB0) }
+}
+
 pub fn titlebar_h() -> Pixels {
     if crate::settings::compact_window() { px(32.) } else { TITLEBAR_H }
 }

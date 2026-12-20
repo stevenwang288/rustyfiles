@@ -11151,13 +11151,17 @@ impl Render for Workspace {
         };
         // the accent wash of the selected tab (Settings › Appearance › Theme): only that colour changes, so the rest of the title bar is
         // drawn as before
-        let titlebar = {
+        let tab_palette = {
             let mut hp = p;
-            if cx.global::<crate::settings::Settings>().accent_active_tab {
-                hp.tab_active = theme::wash(p.tab_active, p.accent, theme::accent_wash_amount(&p) * 2.);
-            }
-            self.render_titlebar(&hp, window, cx)
+            hp.tab_active = if cx.global::<crate::settings::Settings>().accent_active_tab {
+                theme::wash(p.tab_active, p.accent, theme::accent_wash_amount(&p) * 2.)
+            } else {
+                // the selected tab is a deep ink green of its own, not the theme's faint step above the bar
+                theme::active_tab_fill(&p)
+            };
+            hp
         };
+        let titlebar = self.render_titlebar(&tab_palette, window, cx);
         self.tab_lens = false;
         let strip_frame = crate::glass::StripFrame {
             on_screen: true,
@@ -11621,7 +11625,7 @@ impl Render for Workspace {
                 .child(self.shelf.clone())
         });
         // the tabs in their column at the left (issue 1790), beside the toolbar and the file list
-        let vertical_rail = vertical_tabs.then(|| self.render_vertical_tabs(&p, window, cx));
+        let vertical_rail = vertical_tabs.then(|| self.render_vertical_tabs(&tab_palette, window, cx));
         // (the toolbar is drawn before this: a change of room draws once more, so its button follows)
         if self.preview_no_room == has_room {
             self.preview_no_room = !has_room;
